@@ -1,32 +1,17 @@
-/*
-function that takes a number as input and checks if it is divisible by 2, 3, or 5.
-function should print:
-- 1 if the number is divisible by at least one of these numbers.
-- 2 if the number is divisible by at least two of these numbers.
-- 3 if the number is divisible by all three numbers.
-  0 if the number is not divisible by any of these numbers.
-*/
 function divideByTwoThreeFive(num) {
-  let lastDigit = num % 10;
-  let a = Number(
-    lastDigit % 2 === 0 || lastDigit % 3 === 0 || lastDigit % 5 === 0
-  );
+  // Check divisibility by each
+  let div2 = Number(num % 2 === 0);
+  let div3 = Number(num % 3 === 0);
+  let div5 = Number(num % 5 === 0);
 
-  let b = Number(
-    (num % 2 === 0 && num % 3 === 0) ||
-      (num % 2 === 0 && num % 5 === 0) ||
-      (num % 3 === 0 && num % 5 === 0)
-  );
-
-  let c = Number(num % 2 === 0 && num % 3 === 0 && num % 5 === 0);
-
-  let result = a + b + c;
+  // Sum of true values gives how many divisors match
+  let result = div2 + div3 + div5;
 
   console.log(result);
 }
 
-// Test cases 
-divideByTwoThreeFive(11);
-divideByTwoThreeFive(5);
-divideByTwoThreeFive(6);
-divideByTwoThreeFive(30);
+// Test cases
+divideByTwoThreeFive(11); // 0 → not divisible by 2,3,5
+divideByTwoThreeFive(5); // 1 → divisible by 5
+divideByTwoThreeFive(6); // 2 → divisible by 2 & 3
+divideByTwoThreeFive(30); // 3 → divisible by 2, 3, 5
